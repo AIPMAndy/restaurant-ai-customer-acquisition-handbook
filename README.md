@@ -157,7 +157,7 @@ python3 scripts/check_pdf_release.py
 ## 参与修改与授权
 
 - [CONTRIBUTING.md](CONTRIBUTING.md)：提交纠错时附官方来源、核验日期及复现步骤。
-- [docs/REVIEW.md](docs/REVIEW.md)：新手、店主、财务、合规、工程师五视角对抗式审核。
+- 审核视角：新手、店主、财务、合规、工程师。
 - 开源协议：[MIT License](LICENSE)。作者原创教程、设计和源码按 MIT 授权；任何第三方商标、网页、平台数据及素材不因此取得转授权。
 
 ---
