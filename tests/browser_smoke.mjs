@@ -5,7 +5,7 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:8765/';
 const browser=await chromium.launch({headless:true});
 try {
  for (const width of [360,390,1280]) {
-  const context=await browser.newContext({viewport:{width,height:850},acceptDownloads:true});
+  const context=await browser.newContext({locale:'zh-CN',viewport:{width,height:850},acceptDownloads:true});
   const page=await context.newPage();
   await page.goto(base+'tools.html',{waitUntil:'networkidle'});
   assert.equal(await page.locator('#result').innerText(),'单单贡献：待核算');
@@ -171,6 +171,9 @@ try {
   assert.match(await page.locator('[data-copy-feedback]').first().innerText(),/复制失败/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'homepage overflow');
   console.log('PASS '+width+'px calculator, break-even, CSV, plan persistence/export/reset, failed read/write/partial reset, cross-tab, focus, reduced motion, copied/denied status, SEO, overflow');
+  await page.goto(base+'tools.html?lang=en');
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  assert.ok(await page.locator('a[href="https://x.com/AIPMAndy"]').first().isVisible());
   await context.close();
  }
 } finally {await browser.close();}
