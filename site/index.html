@@ -30,7 +30,7 @@
 <div class="deck" id="first-task" tabindex="-1"><div class="deck-width rs">
 <div class="rs-intro"><div class="deck-kicker"><span class="lang-cn" lang="zh-CN">餐饮 AI 获客 · 开店前</span><span class="lang-en" lang="en">Restaurant marketing · Pre-service</span></div>
     <h1><span class="lang-cn" lang="zh-CN">今天，<br>拿什么招徕食客？</span><span class="lang-en" lang="en">What brings<br>diners in today?</span></h1>
-    <p class="deck-intro"><span class="lang-cn" lang="zh-CN">选店型，领一张今日行动单。打烊前，核对到店和核销。</span><span class="lang-en" lang="en">Pick a restaurant type for today’s prep list. Check visits and redemptions at closing.</span></p>
+    <p class="deck-intro"><span class="lang-cn" lang="zh-CN">选店型，领一张今日行动单。打烊前，核对到店和核销。</span><span class="lang-en" lang="en">Pick a restaurant type for today’s prep list. Check visits and redemptions at closing.</span><a class="wk-jump" href="#worksheet"><span class="lang-cn" lang="zh-CN">算活动保本单量</span><span class="lang-en" lang="en">Check event break-even</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v13m-6-6 6 6 6-6"/></svg></a></p>
     <div class="deck-actions"><a href="funnel.html" class="deck-text"><span class="lang-cn" lang="zh-CN">核对到店与核销</span><span class="lang-en" lang="en">Track visits</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><button type="button" class="deck-share" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 10a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/></svg><span class="lang-cn" lang="zh-CN">分享行动单</span><span class="lang-en" lang="en">Share list</span></button></div>
     <svg class="rs-bowl" viewBox="0 0 416 371" aria-hidden="true">
     <circle cx="203" cy="198" r="164" fill="#b9783e" opacity=".2"/><circle cx="195" cy="190" r="161" fill="#fffdf2" stroke="#9d3324" stroke-width="4"/>
@@ -43,6 +43,63 @@
     <div class="rs-end"><span class="lang-cn" lang="zh-CN">打烊复盘</span><span class="lang-en" lang="en">After hours</span><a href="tools.html" class="deck-text"><span class="lang-cn" lang="zh-CN">算一算单笔利润</span><span class="lang-en" lang="en">Check food costs</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
     </div>
 </div></div>
+<div id="worksheet" role="region" tabindex="-1" aria-labelledby="wk-title">
+ <div class="wk-grid">
+  <div class="wk-left">
+   <div class="wk-kicker"><span>TICKET / BREAK-EVEN</span><span id="wk-choice"></span></div>
+   <h2 id="wk-title"><span class="lang-cn" lang="zh-CN">要多卖几单才能收回活动费？</span><span class="lang-en" lang="en">How many extra orders cover the promotion?</span></h2>
+   <p id="wk-desc"><span class="lang-cn" lang="zh-CN">单笔贡献已扣食材、折扣和平台等变动成本。只算真正新增的订单。</span><span class="lang-en" lang="en">Deduct ingredients, discounts and variable fees first. Count only additional orders.</span></p>
+   <p id="wk-received" hidden></p>
+   <form id="wk-form" novalidate autocomplete="off" aria-labelledby="wk-title">
+    <div class="wk-fields"><label for="wk-field-0"><span id="wk-label-0"><span class="lang-cn" lang="zh-CN">活动固定投入（元）</span><span class="lang-en" lang="en">Fixed campaign cost (CNY)</span></span><input id="wk-field-0" type="text" inputmode="decimal" maxlength="20" aria-describedby="wk-error" required></label><label for="wk-field-1"><span id="wk-label-1"><span class="lang-cn" lang="zh-CN">每笔新增订单贡献（元）</span><span class="lang-en" lang="en">Contribution per extra order (CNY)</span></span><input id="wk-field-1" type="text" inputmode="decimal" maxlength="20" aria-describedby="wk-error" required></label></div>
+    <p id="wk-error" class="wk-error" role="alert"></p>
+    <div class="wk-controls"><button type="submit" class="wk-primary"><span class="lang-cn" lang="zh-CN">算保本单量</span><span class="lang-en" lang="en">Calculate orders</span></button><button type="button" class="wk-plain" id="wk-example"><span class="lang-cn" lang="zh-CN">填入示例</span><span class="lang-en" lang="en">Use example</span></button></div>
+    <p class="wk-small"><span class="lang-cn" lang="zh-CN">免费使用，输入只在本页处理。</span><span class="lang-en" lang="en">Free to use. Entries stay on this page.</span></p>
+   </form>
+  </div>
+  <div class="wk-slip">
+   <div class="wk-top"><span id="wk-label"></span><span aria-hidden="true">№ 01</span></div>
+   <div id="wk-output" tabindex="-1" aria-labelledby="wk-head" role="group">
+    <h3 id="wk-head"></h3>
+    <p id="wk-basis"></p>
+    <ol id="wk-list"></ol>
+   </div>
+   <div class="wk-controls wk-tools">
+    <button type="button" id="wk-copy"><span class="lang-cn" lang="zh-CN">复制结果</span><span class="lang-en" lang="en">Copy result</span></button>
+    <button type="button" id="wk-download"><span class="lang-cn" lang="zh-CN">下载 TXT ↓</span><span class="lang-en" lang="en">Save TXT ↓</span></button>
+    <button type="button" id="wk-share"><span class="lang-cn" lang="zh-CN">分享练习 ↗</span><span class="lang-en" lang="en">Share exercise ↗</span></button>
+   </div>
+   <p class="wk-small"><span class="lang-cn" lang="zh-CN">只分享当前练习和公开示例，输入和笔记不会进入链接。</span><span class="lang-en" lang="en">The link shares this exercise and its public example only. Entries and notes stay private.</span></p>
+   <p class="wk-small" role="status" id="wk-feedback"></p>
+  </div>
+ </div>
+ <details id="wk-service">
+  <summary><span><span class="lang-cn" lang="zh-CN">复盘活动成本 · 可选咨询</span><span class="lang-en" lang="en">Review a promotion · Optional</span></span><span aria-hidden="true" class="wk-plus"></span></summary>
+  <div class="wk-consult">
+   <div>
+    <h3><span class="lang-cn" lang="zh-CN">餐饮活动复盘</span><span class="lang-en" lang="en">Restaurant campaign review</span></h3>
+    <p><span class="lang-cn" lang="zh-CN">和 Andy 讨论内容选题、核销记录与新增订单，确认下一场活动的检验方法。</span><span class="lang-en" lang="en">Review content, redemptions and incremental orders with Andy before the next promotion.</span></p>
+    <p class="wk-small"><span class="lang-cn" lang="zh-CN">可先整理问题，再自行联系。范围、费用和交付时间须双方确认，不保证经营结果。</span><span class="lang-en" lang="en">Prepare a question before contacting Andy. Agree on scope, fees and timing directly. Business outcomes vary.</span></p>
+    <a id="wk-offer" href="https://metaver.vip/services" rel="noopener noreferrer" target="_blank"><span class="lang-cn" lang="zh-CN">查看 Andy 的服务 ↗</span><span class="lang-en" lang="en">Explore Andy’s services ↗</span></a>
+   </div>
+   <div>
+    <form id="wk-ask" novalidate autocomplete="off">
+     <label for="wk-goal"><span class="lang-cn" lang="zh-CN">这次希望解决什么？请勿填写个人信息或客户资料。</span><span class="lang-en" lang="en">What do you want to resolve? Leave out names and customer data.</span></label>
+     <textarea id="wk-goal" rows="2" maxlength="240" aria-describedby="wk-ask-error"></textarea>
+     <label for="wk-time"><span class="lang-cn" lang="zh-CN">希望何时开始？</span><span class="lang-en" lang="en">When do you want to start?</span></label>
+     <select id="wk-time" aria-describedby="wk-ask-error"><option value="" data-english="Select a time frame">请选择时间</option><option value="week" data-english="Within a week">一周内</option><option value="month" data-english="Within a month">一个月内</option><option value="later" data-english="Later than a month">一个月以后</option></select>
+     <p id="wk-ask-error" class="wk-error" role="alert"></p>
+     <button type="submit" class="wk-primary"><span class="lang-cn" lang="zh-CN">预览咨询摘要</span><span class="lang-en" lang="en">Preview request</span></button>
+    </form>
+    <div id="wk-preview" hidden>
+     <label for="wk-text"><span class="lang-cn" lang="zh-CN">尚未发送。检查内容后，自行复制给 Andy。</span><span class="lang-en" lang="en">Not sent. Review the request and copy it to Andy yourself.</span></label>
+     <textarea readonly id="wk-text" rows="6"></textarea>
+     <div class="wk-controls"><button id="wk-copy-request" type="button" class="wk-primary"><span class="lang-cn" lang="zh-CN">复制摘要</span><span class="lang-en" lang="en">Copy request</span></button><button id="wk-copy-id" type="button" class="wk-plain"><span class="lang-cn" lang="zh-CN">复制微信 AIPMAndy</span><span class="lang-en" lang="en">Copy WeChat ID AIPMAndy</span></button></div>
+    </div>
+   </div>
+  </div>
+ </details>
+</div>
 <div id="author-links" class="deck-author"><div class="deck-width">
     <div class="deck-id"><span>Andy</span><span><span class="lang-cn" lang="zh-CN">微信 </span><span class="lang-en" lang="en">WeChat </span><strong>AIPMAndy</strong></span>
     <button type="button" data-copy="AIPMAndy"><span class="lang-cn" lang="zh-CN">复制微信号</span><span class="lang-en" lang="en">Copy ID</span></button><span class="wechat-feedback" role="status"></span></div>
