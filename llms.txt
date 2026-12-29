@@ -9,9 +9,21 @@
 - 语言：中文（zh-CN）
 - 最近更新：2026-11-27
 
+## [练习与方法出处](https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/#worked-example)
+
+[智能体指南](https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/agent-guide.md) · [JSON 输入、错误及预期输出](https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/task-examples.json) · [打开练习](https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/#worksheet)
+
+教学模拟，链接说明方法，示例数字不代表实际经营结果。无需登录。输入只在本页处理。不要填写客户资料，也不要将输入放进链接。
+
+固定投入 ÷ 单笔新增贡献，按分计算、向上取整。两项均须为正。单笔贡献小于或等于零时，新增订单无法覆盖这笔投入。
+
+核对核销、实付与退款，再和相似营业日比较。售券量不能证明新增订单量。
+
+- [活动花 120 元，每单贡献 18 元，要多卖几单？](https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/#exercise-1) 120 ÷ 18 ≈ 6.67，向上取整为 7 笔新增订单。6 笔还差 12 元，7 笔扣除活动费后余 6 元，尚未扣门店固定成本。
+
 ## 这是什么
 
-免费下载《餐饮行业 AI 获客攻略》pdf/restaurant-ai-customer-acquisition-handbook-guide.pdf · 直接下载 PDFhttps://github.com/AIPMAndy/restaurant-ai-customer-acquisition-handbook/raw/refs/heads/main/pdf/restaurant-ai-customer-acquisition-handbook-guide.pdf
+[下载餐饮行业 AI 获客攻略](https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/downloads/restaurant-ai-customer-acquisition-handbook-guide.pdf) · 直接下载 PDFhttps://github.com/AIPMAndy/restaurant-ai-customer-acquisition-handbook/raw/refs/heads/main/pdf/restaurant-ai-customer-acquisition-handbook-guide.pdf
 47 页 · A5 手机阅读版 · 可点击目录 · 0.75 MB  
 整理日期：2026-11-13。包含完整实操正文、案例、模板与原始来源；平台规则与价格沿用原资料的核查日期。
 

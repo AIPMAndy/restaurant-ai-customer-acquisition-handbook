@@ -1,0 +1,139 @@
+{
+  "product": "restaurant-ai-customer-acquisition-handbook",
+  "title": {
+    "zh": "活动保本单量",
+    "en": "Promotion break-even"
+  },
+  "canonical": "https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/",
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "access": {
+    "login": false,
+    "submission": false,
+    "api": false,
+    "writes": false,
+    "scope": "Local worksheet only. No progress updates, messages or payments."
+  },
+  "privacy": {
+    "zh": "输入只在本页处理。不要填写客户资料，也不要将输入放进链接。",
+    "en": "Entries stay on this page. Omit customer data and keep inputs out of links."
+  },
+  "evidence": {
+    "zh": "教学模拟，链接说明方法，示例数字不代表实际经营结果。",
+    "en": "Simulations only. Sources document the method. Figures are not observed results."
+  },
+  "reading": "https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/llms.txt",
+  "guide": "https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/agent-guide.md",
+  "reference": "https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/#worked-example",
+  "rule": {
+    "zh": "同一币种，非负数，最多 8 位整数和 2 位小数。",
+    "en": "Enter nonnegative amounts in one currency. Use up to eight whole digits and two decimals."
+  },
+  "method": {
+    "zh": "固定投入 ÷ 单笔新增贡献，按分计算、向上取整。",
+    "en": "Divide fixed cost by incremental contribution in cents. Round up to whole orders."
+  },
+  "validation": {
+    "zh": "两项均须为正。单笔贡献小于或等于零时，新增订单无法覆盖这笔投入。",
+    "en": "Both costs and contribution must be positive. Orders contributing zero or less cannot recover promotion costs."
+  },
+  "conversion": {
+    "zh": "核对核销、实付与退款，再和相似营业日比较。售券量不能证明新增订单量。",
+    "en": "Reconcile redemptions, payments and refunds against comparable days."
+  },
+  "actions": {
+    "form": "#wk-form",
+    "submit": "#wk-form button[type=\"submit\"]",
+    "example": "#wk-example",
+    "label": "#wk-label",
+    "result": "#wk-head",
+    "explanation": "#wk-basis",
+    "steps": "#wk-list",
+    "error": "#wk-error"
+  },
+  "onError": {
+    "zh": "核对标错的字段后重试。错误时仍可见的教学示例不能当作结果。",
+    "en": "Correct the indicated field and resubmit. Do not read a worked example as the result of a failed calculation."
+  },
+  "tasks": [
+    {
+      "id": "exercise-1",
+      "entry": "https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/?lang=zh&menu=noodles#worksheet",
+      "question": {
+        "zh": "活动花 120 元，每单贡献 18 元，要多卖几单？",
+        "en": "A promotion costs ¥120. Each extra order contributes ¥18. How many more orders are needed?"
+      },
+      "answer": {
+        "zh": "120 ÷ 18 ≈ 6.67，向上取整为 7 笔新增订单。6 笔还差 12 元，7 笔扣除活动费后余 6 元，尚未扣门店固定成本。",
+        "en": "¥120 ÷ ¥18 ≈ 6.67. Round up to seven additional orders. Six leave a ¥12 shortfall. Seven leave ¥6 before store overhead."
+      },
+      "limits": {
+        "zh": "按实际核销、收款和退款核对，比同类营业日多出的订单才可作为增量估计。食材、折扣和平台费先扣除，不能重复扣活动费。单笔贡献须为正。",
+        "en": "Verify redemptions, payments and refunds. Estimate incremental orders against comparable days. Deduct ingredients, discounts and platform fees once. Contribution must be positive."
+      },
+      "fields": [
+        {
+          "name": "campaign_cost_cny",
+          "selector": "#wk-field-0",
+          "label": {
+            "zh": "活动固定投入（元）",
+            "en": "Fixed campaign cost (CNY)"
+          },
+          "unit": "CNY",
+          "required": true,
+          "example": "120.00",
+          "type": "decimal",
+          "minimum": "0.01",
+          "maximum": "99999999.99",
+          "precision": 2
+        },
+        {
+          "name": "incremental_contribution_cny",
+          "selector": "#wk-field-1",
+          "label": {
+            "zh": "每笔新增订单贡献（元）",
+            "en": "Contribution per extra order (CNY)"
+          },
+          "unit": "CNY",
+          "required": true,
+          "example": "18.00",
+          "type": "decimal",
+          "minimum": "0.01",
+          "maximum": "99999999.99",
+          "precision": 2
+        }
+      ],
+      "expected": {
+        "headlineIncludes": "7",
+        "extra_orders": 7,
+        "remaining_cny": "6.00"
+      },
+      "workedExample": "https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/#exercise-1",
+      "source": [
+        {
+          "name": {
+            "zh": "第 21 章 · 活动周报",
+            "en": "21 · Weekly review"
+          },
+          "url": "https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/guide/21.html"
+        },
+        {
+          "name": {
+            "zh": "单笔贡献表",
+            "en": "Order margin"
+          },
+          "url": "https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/tools.html"
+        }
+      ],
+      "next": {
+        "title": {
+          "zh": "核对到店与核销",
+          "en": "Compare visits and redemptions"
+        },
+        "url": "https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/funnel.html"
+      }
+    }
+  ]
+}
