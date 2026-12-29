@@ -152,7 +152,7 @@ try {
   const canonical=await page.locator('link[rel=canonical]').getAttribute('href');
   assert.equal(canonical,'https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/plan.html');
   const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-  assert.equal(schema.author.name,'AI 酋长 Andy');
+  assert.equal(schema.author.name,'AI酋长Andy');
   assert.equal(schema.publisher.url,'https://www.a6no1.cn/');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'horizontal overflow');
   await page.goto(base+'sources.html',{waitUntil:'networkidle'});

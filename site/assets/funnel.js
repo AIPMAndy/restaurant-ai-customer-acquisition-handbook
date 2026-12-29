@@ -39,7 +39,7 @@
       ['口径限制','仅同一批次和相互包含的去重人数；不混用曝光次数/订单笔数'],
       ['结果限制','观察性比例；不证明营销因果，不代表订单GMV、利润或真实收入归因'],
       ['数据处理','本地生成CSV，不向网站上传个人或经营记录'],
-      ['作者及来源','AI 酋长 Andy；https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/sources.html']];
+      ['作者及来源','AI酋长Andy；https://aipmandy.github.io/restaurant-ai-customer-acquisition-handbook/sources.html']];
     const quote=v=>'"'+String(v).replace(/"/g,'""')+'"';
     const content='\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n');
     const url=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));

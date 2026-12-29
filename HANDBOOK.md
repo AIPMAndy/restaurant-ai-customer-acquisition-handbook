@@ -1,6 +1,6 @@
 # 餐饮行业 AI 获客保姆级攻略｜26章全文
 
-作者：AI 酋长 Andy ｜ [个人官网](https://metaver.vip/) ｜ [咨询与合作](https://metaver.vip/services) ｜ 微信 `AIPMAndy`
+作者：AI酋长Andy ｜ [个人官网](https://metaver.vip/) ｜ [咨询与合作](https://metaver.vip/services) ｜ 微信 `AIPMAndy`
 
 > 声明：全部示例为虚构教学演练，非真实成交案例；所有收益数据必须以门店账单为准。
 

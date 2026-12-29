@@ -50,7 +50,7 @@ def inspect_source_metadata() -> dict:
     assert graph.get("@context") == "https://schema.org"
     assert graph.get("@type") == "WebPage"
     assert graph.get("url") == canonical
-    assert graph.get("author", {}).get("name") == "AI 酋长 Andy"
+    assert graph.get("author", {}).get("name") == "AI酋长Andy"
     assert graph.get("publisher", {}).get("url") == "https://www.a6no1.cn/"
     citations = graph.get("citation", [])
     assert len(citations) >= 3, "Too few independently documented citation URLs"
